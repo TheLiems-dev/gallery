@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery Uma Musume</title>
+    <style>
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            transition: transform 0.3s ease; 
+            object-fit: cover;
+        }
+        .gallery img:hover, .gallery img:focus {
+            transform: scale(1.1); 
+        }
+    </style>
+</head>
+<body>
+    <h1>Interactive Photo Gallery Uma Musume</h1>
+    <div class="gallery" id="photoGallery">
+        <img src="https://i0.wp.com/umadacchidensetsu.com/wp-content/uploads/2023/04/image-16.png?resize=700%2C990&ssl=1" alt="Hình ảnh 1: Mayano Top Gun" tabindex="0">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnPZhfADEDdXd4G7yMArO_yoXMJXkSnBr4-w&s" alt="Hình ảnh 2: Still in love" tabindex="0">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwWGd_bJsxykp95GldA-5_lca51VAGR1pPWg&s" alt="Hình ảnh 3: Manhattan cafe" tabindex="0">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTChSn2HFGGL7AnzB5O7CgaMPO4ySt0V7R0Qw&s" alt="Hình ảnh 4: Daiwa Scarlet" tabindex="0">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYHVhsxZ6a7xCSqEwzryoVTqrWjEuEV6J5QQ&s" alt="Hình ảnh 5: Chrono Genesis" tabindex="0">
+        <img src="https://gametora.com/images/umamusume/characters/chara_stand_1100_110001.png" alt="Hình ảnh 6: Wonder acute" tabindex="0">
+    </div>
+
+    <script>
+        const images = document.querySelectorAll('#photoGallery img');
+
+        function initializeGallery() {
+            for (let i = 0; i < images.length; i++) {
+                images[i].setAttribute('tabindex', '0'); 
+                console.log(`Đã thêm tabfocus cho hình ảnh ${i + 1}`);
+            }
+        }
+
+        images.forEach(function(img) {
+            img.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.1)'; 
+                console.log('Mouse over: Phóng to hình ảnh'); 
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)'; 
+                console.log('Mouse leave: Thu nhỏ hình ảnh'); 
+            });
+
+            img.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.1)'; 
+                console.log('Focus: Phóng to hình ảnh'); 
+            });
+            
+            img.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+                console.log('Blur: Thu nhỏ hình ảnh'); 
+            });
+        });
+
+        window.addEventListener('load', initializeGallery); 
+    </script>
+</body>  
+</html>
